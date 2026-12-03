@@ -10,9 +10,9 @@ build:
 update:
     @cd ./cmd/redpanda101 && go get -u
 
-# run golang-migrate
+# run golang-migrate; it stays out of go.mod because its CLI pulls in every database driver
 migrate *flags:
-    go tool github.com/golang-migrate/migrate/v4/cmd/migrate {{ flags }}
+    go run github.com/golang-migrate/migrate/v4/cmd/migrate@v4.20.1 {{ flags }}
 
 # create new migration
 migrate-new name:
